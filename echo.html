@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NO SIGNAL // ECHO</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+padding:20px;
+min-height:100vh;
+background:#080a0d;
+color:#cbd2d6;
+font-family:monospace;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.container{
+width:100%;
+max-width:720px;
+padding:35px;
+background:#0c1015;
+border:1px solid #293039;
+}
+
+.status{
+color:#718b80;
+font-size:11px;
+letter-spacing:3px;
+}
+
+h1{
+font-size:clamp(35px,8vw,55px);
+letter-spacing:8px;
+color:#e3e8e8;
+margin:35px 0;
+}
+
+.line{
+height:1px;
+background:#293039;
+margin:28px 0;
+}
+
+p{
+line-height:1.9;
+color:#9da8b0;
+}
+
+.record{
+padding:20px;
+background:#080b0f;
+border:1px solid #293039;
+color:#a7c7bb;
+line-height:2;
+overflow-wrap:anywhere;
+}
+
+.binary{
+font-size:19px;
+letter-spacing:3px;
+}
+
+.hint{
+color:#718b80;
+font-size:11px;
+letter-spacing:2px;
+}
+
+footer{
+margin-top:45px;
+color:#48535c;
+font-size:10px;
+letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="status">
+CONNECTION ESTABLISHED // NODE 002
+</div>
+
+<h1>ECHO</h1>
+
+<div class="line"></div>
+
+<p>Ты нашёл второй узел.</p>
+
+<p>
+Восстановленная запись принадлежит архиву ZERO.
+Архив был создан для хранения сообщений,
+которые никто не хотел подписывать.
+</p>
+
+<p>Последний оператор оставил следующую запись:</p>
+
+<div class="record">
+RECORD: 002<br>
+AUTHOR: UNKNOWN<br>
+DATE: 2020-06-??<br>
+STATUS: PARTIALLY RECOVERED
+</div>
+
+<div class="line"></div>
+
+<p class="hint">RECOVERED FRAGMENT // 002</p>
+
+<p>
+«Не ищи имя. Ищи дату.
+Четыре группы. В каждой восемь символов.
+Компьютер понимает их лучше, чем человек».
+</p>
+
+<div class="record binary">
+01001010<br>
+01010101<br>
+01001110<br>
+01000101
+</div>
+
+<p class="hint">HINT // ASCII</p>
+
+<div class="line"></div>
+
+<p>
+Архив не содержит других доступных записей.
+Последняя синхронизация: 2021.
+</p>
+
+<footer>
+ZERO ARCHIVE // FILE 002<br><br>
+NO SIGNAL PROJECT
+</footer>
+
+</div>
+</body>
+</html>
