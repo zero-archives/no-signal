@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NO SIGNAL // RAIN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;min-height:100vh;background:#080a0d;color:#cbd2d6;font-family:monospace;display:flex;align-items:center;justify-content:center}
+.container{width:100%;max-width:720px;padding:35px;background:#0c1015;border:1px solid #293039}
+.status{color:#718b80;font-size:11px;letter-spacing:3px}
+h1{font-size:clamp(35px,8vw,55px);letter-spacing:8px;color:#e3e8e8;margin:35px 0}
+.line{height:1px;background:#293039;margin:28px 0}
+p{line-height:1.9;color:#9da8b0}
+.record{padding:20px;background:#080b0f;border:1px solid #293039;color:#a7c7bb;line-height:2;overflow-wrap:anywhere;margin:16px 0}
+.hint{color:#718b80;font-size:11px;letter-spacing:2px}
+.cipher{font-size:clamp(15px,3vw,20px);letter-spacing:2px;text-align:center;word-break:break-all}
+input{width:100%;padding:14px;background:#080b0f;border:1px solid #39463f;color:#cbd2d6;font:16px monospace;letter-spacing:3px;outline:none}
+input:focus{border-color:#718b80}
+button,.external{display:block;width:100%;margin-top:12px;padding:15px;background:#101820;border:1px solid #34463f;color:#a7c7bb;font:14px monospace;letter-spacing:2px;text-align:center;text-decoration:none;cursor:pointer}
+button:hover,.external:hover{background:#17251f}
+.error{display:none;color:#b78a80;font-size:12px;margin-top:12px}
+#videoResult{display:none}
+footer{margin-top:45px;color:#48535c;font-size:10px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="status">СОЕДИНЕНИЕ УСТАНОВЛЕНО // УЗЕЛ 004</div>
+  <h1>RAIN</h1>
+  <div class="line"></div>
+  <p>Июнь 2020 года. Последний архивариус продолжал проверять записи, хотя INDEX уже перестал объяснять, откуда они появляются.</p>
+  <p>В журнале сохранилась заметка A. Rain. Она была добавлена отдельно от остальных документов.</p>
+
+  <p class="hint">ЛИЧНАЯ ЗАПИСКА // A. RAIN</p>
+  <div class="record">
+    Я снова проверил журнал регистрации.<br><br>
+    Записи продолжают появляться, но поле автора остаётся пустым. INDEX автоматически присваивает им один и тот же идентификатор: 00.<br><br>
+    Я не уверен, что это ошибка. Возможно, система просто больше не различает тех, кто оставляет сообщения.<br><br>
+    Сегодня я понял, что текстовые копии больше не сохраняют всё содержимое. Следующая запись находится за пределами этого архива. Если её удастся восстановить, придётся покинуть страницы и перейти к другому формату.
+  </div>
+
+  <div class="line"></div>
+  <p class="hint">ПОВРЕЖДЕННЫЕ ДАННЫЕ // R-04-17</p>
+  <div class="record">
+    СТАТУС: НЕ РАСШИФРОВАНО<br>
+    ИСТОЧНИК: ВНЕШНИЙ НОСИТЕЛЬ<br>
+    КОД ВОССТАНОВЛЕНИЯ: <strong>0614</strong>
+    <div class="line"></div>
+    <div class="cipher">akniz://rfomb.uv/UNIk_QJ1PyT</div>
+  </div>
+
+  <p>Код восстановления относится не к самой ссылке, а к записи, в которой сохранился способ её прочитать. Вернись к ECHO и введи найденный здесь код.</p>
+
+  <div class="line"></div>
+  <p class="hint">ПОЛЕВАЯ ЗАМЕТКА // СПОСОБ ВОССТАНОВЛЕНИЯ</p>
+  <div class="record">
+    «Представь таблицу, в которой каждая строка — тот же алфавит, но сдвинутый на одну букву дальше предыдущей. Выбор строки меняется вместе с буквами короткого слова-ключа. Когда слово заканчивается, его начинают сначала.<br><br>
+    Не ищи один постоянный сдвиг. Здесь их несколько — и они повторяются».
+  </div>
+  <p>На ECHO должен появиться ключ. Вернись сюда, когда найдёшь его.</p>
+
+  <div class="line"></div>
+  <p class="hint">РАСШИФРОВКА ВНЕШНЕЙ ЗАПИСИ</p>
+  <p>Введи слово, восстановленное на ECHO. Регистр букв не имеет значения.</p>
+  <form id="decryptForm">
+    <input id="keyInput" type="text" autocomplete="off" placeholder="КЛЮЧ" aria-label="Ключ расшифровки">
+    <button type="submit">ВОССТАНОВИТЬ ССЫЛКУ</button>
+    <div class="error" id="decryptError">КЛЮЧ НЕ ПРИНЯТ. ПРОВЕРЬ ВОССТАНОВЛЕННУЮ ЗАПИСЬ.</div>
+  </form>
+
+  <div id="videoResult" class="record" aria-live="polite">
+    <p class="hint">ВНЕШНЯЯ ЗАПИСЬ ВОССТАНОВЛЕНА</p>
+    <p>Формат: видеозапись<br>Источник: ZERO ARCHIVE<br>Статус: доступна</p>
+    <a class="external" href="https://youtu.be/AUBr_ZP1WrA" target="_blank" rel="noopener noreferrer">ОТКРЫТЬ ВОССТАНОВЛЕННУЮ ЗАПИСЬ</a>
+  </div>
+
+  <div class="line"></div>
+  <p class="hint">КОНЕЦ ВОССТАНОВЛЕННОГО ДОКУМЕНТА</p>
+  <p>Последняя запись Alex Rain заканчивается посреди предложения. Продолжение не найдено.</p>
+  <footer>АРХИВ ZERO // ФАЙЛ 004<br><br>ПРОЕКТ NO SIGNAL</footer>
+</div>
+<script>
+function vigenereDecrypt(text, key){
+  const shifts = key.toUpperCase().split('').map(ch => ch.charCodeAt(0) - 65);
+  let keyIndex = 0;
+  return text.replace(/[A-Za-z]/g, function(ch){
+    const base = ch >= 'a' && ch <= 'z' ? 97 : 65;
+    const shift = shifts[keyIndex % shifts.length];
+    keyIndex++;
+    return String.fromCharCode((ch.charCodeAt(0) - base - shift + 26) % 26 + base);
+  });
+}
+document.getElementById('decryptForm').addEventListener('submit', function(event){
+  event.preventDefault();
+  const key = document.getElementById('keyInput').value.trim().toUpperCase();
+  const result = document.getElementById('videoResult');
+  const error = document.getElementById('decryptError');
+  if(key === 'TRUTH'){
+    const decoded = vigenereDecrypt('akniz://rfomb.uv/UNIk_QJ1PyT', key);
+    if(decoded === 'https://youtu.be/AUBr_ZP1WrA'){
+      result.style.display = 'block';
+      error.style.display = 'none';
+    } else {
+      result.style.display = 'none';
+      error.style.display = 'block';
+    }
+  } else {
+    result.style.display = 'none';
+    error.style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>
